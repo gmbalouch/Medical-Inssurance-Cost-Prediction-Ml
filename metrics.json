@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "model": "Linear Regression (baseline)",
+      "r2": 0.9179,
+      "mae": 2139.78,
+      "rmse": 3439.59
+    },
+    {
+      "model": "Tuned Gradient Boosting",
+      "r2": 0.9185,
+      "mae": 2169.57,
+      "rmse": 3428.6
+    }
+  ],
+  "cv_r2_tuned": 0.8434,
+  "best_params": {
+    "model__learning_rate": 0.03,
+    "model__max_depth": 2,
+    "model__n_estimators": 200,
+    "model__subsample": 0.8
+  },
+  "n_train": 1069,
+  "n_test": 268
+}
