@@ -4,14 +4,9 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-import features  # noqa: F401  (needed so joblib can unpickle add_features)
+import features  # needed to unpickle add_features and for the fallback rebuild
 
 st.set_page_config(page_title="Insurance Cost Predictor", page_icon="🩺", layout="centered")
-
-
-@st.cache_resource
-def load_model():
-    return joblib.load("model.pkl")
 
 
 @st.cache_data
@@ -20,8 +15,20 @@ def load_metrics():
         return json.load(f)
 
 
-model = load_model()
 metrics = load_metrics()
+
+
+@st.cache_resource
+def load_model():
+    # Use the saved model if it loads; otherwise rebuild it from the CSV
+    # (handles scikit-learn version differences between training and deployment).
+    try:
+        return joblib.load("model.pkl")
+    except Exception:
+        return features.fit_final_model("insurance.csv", metrics.get("best_params"))
+
+
+model = load_model()
 final = metrics["results"][-1]
 
 st.title("🩺 Medical Insurance Cost Predictor")
